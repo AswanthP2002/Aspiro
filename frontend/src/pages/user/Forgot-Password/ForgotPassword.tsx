@@ -6,6 +6,7 @@ import { passwordResetLinkSend } from '../../../services/userServices'
 import { Notify } from 'notiflix'
 import { useNavigate } from 'react-router-dom'
 import React, { useState } from 'react'
+import handleApiError from '../../../services/util/handleAPIError'
 
 export default function ForgotPasswordPage(): React.ReactNode{
     const navigate = useNavigate()
@@ -21,18 +22,19 @@ export default function ForgotPasswordPage(): React.ReactNode{
     const sendPasswordResetLink = async (data: FormInput) => {
         setLoading(true)
         const {email} = data
-
+        let result;
         try {
-            const result = await passwordResetLinkSend(email)
+            result = await passwordResetLinkSend(email)
             
             if(result?.success){
                 navigate('/password-reset-link/send', {state:{email}})
-            }else{
-                Notify.failure(result?.message, {timeout:1500})
-                setServerResponseError(result?.message)
+            // }else{
+            //     Notify.failure(result?.message, {timeout:1500})
+            //     setServerResponseError(result?.message)
             }
         } catch (error: unknown) {
-            Notify.failure(error instanceof Error ? error.message : 'Something went wrong', {timeout:1500})
+            handleApiError(error, 'User not found')
+            // Notify.failure(error instanceof Error ? error.message : 'Something went wrong', {timeout:1500})
         } finally {
             setLoading(false)
         }
