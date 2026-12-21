@@ -11,6 +11,7 @@ import { useContext, useEffect } from 'react';
 import { appContext } from '../../context/AppContext';
 import { IoMdMenu } from 'react-icons/io';
 import { IoClose } from 'react-icons/io5';
+import { toast } from 'react-toastify';
 
 interface RootState {
   userAuth: {
@@ -58,14 +59,8 @@ export default function CommonLayout() {
       if (result?.isConfirmed) {
         await userLogout(dispatch, navigate);
         dispatch(logout());
-        Swal.fire({
-          icon: 'success',
-          title: 'Logout',
-          text: 'You have successfully logged out',
-          showConfirmButton: false,
-          showCancelButton: false,
-          timer: 1500,
-        }).then(() => navigate('/'));
+        toast.success('User logout successfully')
+        navigate('/')
       } else {
         return;
       }

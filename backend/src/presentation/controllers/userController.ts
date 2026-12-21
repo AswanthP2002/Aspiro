@@ -460,7 +460,7 @@ export class UserController {
     const { email } = req.body;
 
     try {
-      await this._sendResetPasswordLink.execute(email);
+      // await this._sendResetPasswordLink.execute(email);
 
       res
         .status(StatusCodes.OK)

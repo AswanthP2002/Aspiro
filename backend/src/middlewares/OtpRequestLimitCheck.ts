@@ -50,3 +50,55 @@ export default async function allowResendOtp(
     });
   }
 }
+
+export const resendRateLimiter = async (req: Request, res: Response, next: NextFunction) => {
+  //getting limit
+  const email = req.body.email;
+  const limitKey = `resend-email-${email}-limit`;
+
+  console.log('Email', email);
+  const limit = await redisClient.get(limitKey);
+
+  console.log('Limit for the nth time', limit);
+
+  if (!limit) {
+    await redisClient.set(limitKey, 3);
+    res.on('finish', () => {
+      const originalJson = res.json;
+
+      res.json = function (body) {
+        if (body && typeof body === 'object') {
+          body.limit = 3;
+        }
+
+        return originalJson.call(this, body);
+      };
+    });
+
+    next();
+  }
+
+  if (limit && parseInt(limit) > 0) {
+    const updatedLimit = parseInt(limit) - 1;
+    await redisClient.set(limitKey, updatedLimit);
+
+    res.on('finish', () => {
+      const originalJson = res.json;
+      res.json = function (body) {
+        if (body && typeof body === 'object') {
+          body.limit = updatedLimit;
+        }
+        return originalJson.call(this, body);
+      };
+    });
+    next();
+  }
+
+  if (limit && parseInt(limit) === 0) {
+    //set a register delete the limit after 1 hr or something,
+    await redisClient.expire(limitKey, 60 * 60);
+    res
+      .status(StatusCodes.TOO_MANY_REQUESTS)
+      .json({ success: false, message: 'Too many requests, please try ater 1 hr', limit });
+  }
+};

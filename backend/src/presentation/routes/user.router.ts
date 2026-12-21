@@ -13,6 +13,7 @@ import { verifyUserInputsSchema } from '../schemas/user/userVerifyRequest.zod.sc
 import { SaveUserBasicsSchema } from '../schemas/user/saveUserBasicsRequest.zod.schema';
 import { UserApiRoutes } from '../../constants/Apis/user.routes';
 import SubscriptionAccess from '../../middlewares/subscription.access.track';
+import { resendRateLimiter } from '../../middlewares/OtpRequestLimitCheck';
 
 function createUserRouter() {
   const userRouter = express.Router();
@@ -65,6 +66,7 @@ function createUserRouter() {
   );
   userRouter.post(
     '/reset-password/link/send',
+    resendRateLimiter,
     userController.sendResetPasswordLink.bind(userController)
   );
   userRouter.post(
