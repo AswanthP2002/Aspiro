@@ -77,7 +77,7 @@ async function main() {
   // cronMonthlyResetTest.resetSubscriptionLimit();
 
   //connect redis
-  await connectRedis(); //temporarily commented for testing at 03/10/2026
+  // await connectRedis(); //temporarily commented for testing at 03/10/2026
 
   const expressServer = http.createServer(app);
   initSocket(expressServer);
