@@ -517,6 +517,10 @@ import DeactiveACompanyUsecase from '../application/usecases/company/DeactiveACo
 import { ConnectionManager } from '../infrastructure/socketio/connectionManager';
 import ISendAttachmentUsecase from '../application/interfaces/usecases/chat/ISendAttachment.usecase';
 import SendAttachmentUsecase from '../application/usecases/chat/SendAttachment.usecase';
+import IAdminLoadDashboardDataUsecase from '../application/interfaces/usecases/admin/IAdminLoadDashboard.usecase';
+import AdminLoadDashboardDataUsecase from '../application/usecases/admin/AdminLoadDashboardData.usecase';
+import IAdminLoadDashboardChartData from '../application/interfaces/usecases/admin/IAdminLoadDashboardChart.usecase';
+import AdminLoadDashboardChartData from '../application/usecases/admin/AdminLoadDashboardChartData.usecae';
 
 //register repo
 container.registerSingleton<IUserRepository>('IUserRepository', UserRepository);
@@ -622,6 +626,14 @@ container.registerSingleton<IAdminEditCompanyUsecase>(
 container.registerSingleton<IAdminLoadAllCompaniesDataUsecase>(
   'IAdminLoadAllCompaniesDataUsecase',
   AdminLoadAllCompaniesDataUsecase
+);
+container.registerSingleton<IAdminLoadDashboardDataUsecase>(
+  'IAdminLoadDashboardDataUsecase',
+  AdminLoadDashboardDataUsecase
+);
+container.registerSingleton<IAdminLoadDashboardChartData>(
+  'IAdminLoadDashboardChartDataUsecase',
+  AdminLoadDashboardChartData
 );
 container.registerSingleton<IVerifyBeforeEditJobUsecase>(
   'IVerifyBeforeEditJobUsecase',

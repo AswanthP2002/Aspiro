@@ -17,6 +17,8 @@ import IAdminToggleFlagJobUsecase from '../../application/interfaces/usecases/jo
 import { StatusMessage } from '../../constants/Messages/statusMessages';
 import IBlockJobUseCase from '../../application/interfaces/usecases/job/IBlockJob.usecase';
 import IUnblockJobUseCase from '../../application/interfaces/usecases/job/IUnblockJob.usecase';
+import IAdminLoadDashboardDataUsecase from '../../application/interfaces/usecases/admin/IAdminLoadDashboard.usecase';
+import IAdminLoadDashboardChartData from '../../application/interfaces/usecases/admin/IAdminLoadDashboardChart.usecase';
 
 @injectable()
 export class AdminController {
@@ -40,7 +42,11 @@ export class AdminController {
     private _deleteRecruiterData: IAdminDeleteRecruiterDataUsecase,
     @inject('IAdminToggleFlagJobUsecase') private _flagJob: IAdminToggleFlagJobUsecase,
     @inject('IBlockJobUsecase') private _blockJob: IBlockJobUseCase,
-    @inject('IUnblockJobUsecase') private _unblockJob: IUnblockJobUseCase
+    @inject('IUnblockJobUsecase') private _unblockJob: IUnblockJobUseCase,
+    @inject('IAdminLoadDashboardDataUsecase')
+    private _loadDashboardData: IAdminLoadDashboardDataUsecase,
+    @inject('IAdminLoadDashboardChartDataUsecase')
+    private _loadDashboardChartData: IAdminLoadDashboardChartData
   ) {}
 
   async adminLogin(req: Request, res: Response, next: NextFunction): Promise<void> {
@@ -316,6 +322,44 @@ export class AdminController {
       res.status(StatusCodes.OK).json({
         success: true,
         message: StatusMessage.AUTH_MESSAGE.PASSWORD_RESET_LINK_SEND,
+        result,
+      });
+    } catch (error: unknown) {
+      next(error);
+    }
+  }
+
+  async loadDashboardData(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const result = await this._loadDashboardData.execute();
+      console.log('overviedata', result)
+      res.status(StatusCodes.OK).json({
+        success: true,
+        message: StatusMessage.RESOURCE_MESSAGES.RESOURCE_FETCH('dashboard data'),
+        result,
+      });
+    } catch (error: unknown) {
+      next(error);
+    }
+  }
+
+  async loadDashboardChartData(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const range = req.query.range as string;
+      const isCustomeDateApplied = Boolean(req.query.isCustomeDateApplied);
+      const customeStart = req.query.customeStart as string;
+      const customeEnd = req.query.customeEnd as string;
+
+      const result = await this._loadDashboardChartData.execute({
+        range,
+        isCustomeDateApplied,
+        customeStart,
+        customeEnd,
+      });
+
+      res.status(StatusCodes.OK).json({
+        success: true,
+        message: StatusMessage.RESOURCE_MESSAGES.RESOURCE_FETCH('Chart data'),
         result,
       });
     } catch (error: unknown) {

@@ -16,7 +16,18 @@ function createAdminRouter() {
     Validator(loginSchema),
     adminController.adminLogin.bind(adminController)
   );
-
+  adminRouter.get(
+    AdminApiRouts.ADMIN_DASHBOARD.OVERVIEW_DATA,
+    centralizedAuthentication,
+    authorization(['admin']),
+    adminController.loadDashboardData.bind(adminController)
+  );
+  adminRouter.get(
+    AdminApiRouts.ADMIN_DASHBOARD.CHART_DATA,
+    centralizedAuthentication,
+    authorization(['admin']),
+    adminController.loadDashboardChartData.bind(adminController)
+  );
   adminRouter.post(
     '/v1/password/reset-request',
     centralizedAuthentication,

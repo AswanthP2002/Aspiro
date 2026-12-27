@@ -682,4 +682,14 @@ export default class JobRepository extends BaseRepository<Job> implements IJobRe
 
     return mappedResult;
   }
+
+  async getJobsPast24Hours(): Promise<{ count: number }> {
+    const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+
+    const jobsPostWithinTwentyFourHoursAgo = await JobDAO.find({
+      createdAt: { $gte: twentyFourHoursAgo },
+    }).countDocuments();
+
+    return { count: jobsPostWithinTwentyFourHoursAgo };
+  }
 }
