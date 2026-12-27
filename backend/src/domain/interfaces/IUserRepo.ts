@@ -8,6 +8,7 @@ import UserCachedData from '../entities/user/user.cachedData.entity';
 import MyProfileAggregated from '../entities/user/myProfileAggregated.entity';
 import UserFullProfileData from '../entities/user/userFullProfile.entity';
 import { ConnectionWithSenderDetails } from '../entities/connection/connectionRequest.entity';
+import { AdminDashboardChartData } from '../entities/admin/DashboardData.entity';
 
 export default interface IUserRepository extends IBaseRepo<User> {
   findByUserId(userId: string): Promise<MyProfileAggregated | null>;
@@ -56,9 +57,11 @@ export default interface IUserRepository extends IBaseRepo<User> {
     search: string
   ): Promise<ConnectionWithSenderDetails[] | null>;
   updateUserSubscriptionData(userId: string, data: SubscriptionMetaData): Promise<User | null>;
-  getActiveUsersCount(): Promise<{ count: number } | null>;
-  // getActiveUsersWithGrowth(): Promise<{
-  //   users: number;
-  //   growth: { thisMonth: number; lastMonth: number };
-  // } | null>;
+  getActiveUsersCount(): Promise<{ count: number }>;
+  getUsersChartActivityData(
+    range: string
+    // isCustomeDateApplied: boolean,
+    // customeStart: string,
+    // customeEnd: string
+  ): Promise<AdminDashboardChartData[] | null>;
 }

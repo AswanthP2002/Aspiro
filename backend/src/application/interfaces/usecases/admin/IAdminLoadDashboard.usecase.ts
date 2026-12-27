@@ -1,5 +1,5 @@
-import AdminDashboardData from '../../../../domain/entities/admin/DashboardData.entity';
+import AdminDashboardDataDTO from '../../../DTOs/admin/AdminDashboardData.dto';
 
 export default interface IAdminLoadDashboardDataUsecase {
-  execute(): Promise<AdminDashboardData | null>;
+  execute(): Promise<AdminDashboardDataDTO>;
 }

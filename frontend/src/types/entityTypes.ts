@@ -1544,3 +1544,18 @@ export interface AdminRecruiterApplicationDetailsData {
   userProfile?: User;
   companyDetails?: Company;
 }
+
+export interface AdminDashboardOverviewData {
+  overview: {
+    totalActiveUsers: number;
+    // userGrowth: number;
+    newJobs: number;
+    // jobGrowth: number;
+    pendingVerification: number;
+  };
+}
+
+export interface AdminDashboardChartData {
+  date: string;
+  count: number;
+}

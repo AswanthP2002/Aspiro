@@ -12,6 +12,7 @@ import UserCachedData from '../../domain/entities/user/user.cachedData.entity';
 import MyProfileAggregated from '../../domain/entities/user/myProfileAggregated.entity';
 import UserFullProfileData from '../../domain/entities/user/userFullProfile.entity';
 import { ConnectionWithSenderDetails } from '../../domain/entities/connection/connectionRequest.entity';
+import { AdminDashboardChartData } from '../../domain/entities/admin/DashboardData.entity';
 
 @injectable()
 export default class UserRepository extends BaseRepository<User> implements IUserRepository {
@@ -661,7 +662,7 @@ export default class UserRepository extends BaseRepository<User> implements IUse
     return result;
   }
 
-  async getActiveUsersCount(): Promise<{ count: number } | null> {
+  async getActiveUsersCount(): Promise<{ count: number }> {
     const result = await UserDAO.find({
       isBanned: false,
       isDeleted: false,
@@ -671,5 +672,98 @@ export default class UserRepository extends BaseRepository<User> implements IUse
     }).countDocuments();
 
     return { count: result };
+  }
+
+  async getUsersChartActivityData(
+    range: 'day' | 'month' | 'year'
+    // isCustomeDateApplied: boolean,
+    // customeStart: string,
+    // customeEnd: string
+  ): Promise<AdminDashboardChartData[] | null> {
+    function getDateRange(range: string) {
+      const today = new Date();
+
+      const endDate = new Date(today);
+
+      endDate.setHours(0, 0, 0, 0);
+      endDate.setDate(endDate.getDate() + 1);
+
+      const startDate = new Date(endDate);
+
+      switch (range) {
+        case 'day':
+          startDate.setDate(startDate.getDate() - 7);
+          break;
+
+        case 'month':
+          startDate.setMonth(startDate.getMonth() - 7 + 1);
+          break;
+
+        case 'year':
+          startDate.setFullYear(startDate.getFullYear() - 7);
+          break;
+
+        default:
+          throw new Error('Not a valid date range');
+      }
+
+      return { startDate, endDate };
+    }
+
+    const { startDate, endDate } = getDateRange(range);
+    console.log('range checking request');
+    console.log('Range', range);
+    console.log('Start and end Date', startDate, endDate);
+
+    const userCount = await UserDAO.aggregate([
+      {
+        $match: {
+          createdAt: {
+            $gt: startDate,
+            $lt: endDate,
+          },
+        },
+      },
+      {
+        $group: {
+          _id: {
+            $dateTrunc: {
+              date: '$createdAt',
+              unit: range,
+            },
+          },
+          count: {
+            $sum: 1,
+          },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          date: '$_id',
+          count: 1,
+        },
+      },
+      {
+        $densify: {
+          field: 'date',
+          range: {
+            step: 1,
+            unit: range,
+            bounds: [startDate, endDate],
+          },
+        },
+      },
+      {
+        $fill: {
+          output: {
+            count: { value: 0 },
+          },
+        },
+      },
+      { $sort: { date: 1 } },
+    ]);
+
+    return userCount;
   }
 }

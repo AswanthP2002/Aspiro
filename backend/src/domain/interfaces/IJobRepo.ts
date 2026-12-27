@@ -51,5 +51,6 @@ export default interface IJobRepo extends IBaseRepo<Job> {
   } | null>;
   getActiveJobsCount(): Promise<{ count: number } | null>;
   getJobsByTitleAndOpenings(): Promise<{ jobTitle: string; openings: number }[] | null>;
+  getJobsPast24Hours(): Promise<{ count: number }>;
   // getRecruiterJobsByRecruiterIdTemp(recruiterId: string): Promise<Job[] | null>;
 }

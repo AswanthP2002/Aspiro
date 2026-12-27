@@ -14,6 +14,11 @@ export const AdminEndPoints = {
     REJECT_RECRUITER_APPLICATION: (recruiterId: string) => `/admin/v1/recruiter/application/${recruiterId}`,
     APPROVE_RECRUITER_APPLICATION: (recruiterId: string) => `/admin/v1/recruiter/application/approve/${recruiterId}`,
     
+    ADMIN_DASHBOARD: {
+        OVERVIEW: '/admin/v1/dashboard/overview',
+        CHART_DATA: '/admin/v1/dashboard/chart'
+    },
+     
     ADMIN_LOAD_RECRUITERS: `/admin/v1/recruiters/data`,
     ADMIN_RECRUITER_DETAILS: (recruiterId: string) => `/admin/v1/recruiters/${recruiterId}`,
     ADMIN_REVOKE_RECRUITER_VERIFICATION: (recruiterId: string) => `/admin/v1/recruiter/${recruiterId}/verification/action`,

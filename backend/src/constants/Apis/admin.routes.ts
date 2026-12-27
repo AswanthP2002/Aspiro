@@ -31,6 +31,10 @@ export const AdminApiRouts = {
     EDIT_BY_ID: '/v1/skills/:skillId',
     DELETE_BY_ID: '/v1/skills/:skillId',
   },
+  ADMIN_DASHBOARD: {
+    OVERVIEW_DATA: '/v1/dashboard/overview',
+    CHART_DATA: '/v1/dashboard/chart',
+  },
 
   //recruiter application - manage
   ADMIN_RECRUITER_APPLICATION: {

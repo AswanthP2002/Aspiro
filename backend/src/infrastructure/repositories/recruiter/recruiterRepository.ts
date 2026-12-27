@@ -230,6 +230,12 @@ export default class RecruiterRespository
 
     return { count: result };
   }
+
+  async getPendingRecruitersCount(): Promise<{ count: number }> {
+    const result = await RecruiterDAO.find({ profileStatus: 'pending' }).countDocuments();
+
+    return { count: result };
+  }
 }
 
 //stoped at bulk approval implementation testing

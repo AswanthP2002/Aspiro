@@ -250,4 +250,23 @@ export const adminToggleFlagJob = async (id: string, action: 'flag' | 'un-flag')
     }
 }
 
+export const adminLoadDashboardOverview = async () => {
+    const response = await axiosInstance.get(AdminEndPoints.ADMIN_DASHBOARD.OVERVIEW, 
+        {sendAuthToken: true} as AxiosRequest
+    )
+
+    return response.data
+}
+
+export const adminLoadDashboardChartData = async (range: string, isCustomeDateApplied: boolean, customeStart?: string, customeEnd?: string) => {
+    const response = await axiosInstance.get(AdminEndPoints.ADMIN_DASHBOARD.CHART_DATA,
+        {
+            params: {range, isCustomeDateApplied, customeStart, customeEnd},
+            sendAuthToken: true
+        } as AxiosRequest
+    )
+
+    return response.data
+}
+
 

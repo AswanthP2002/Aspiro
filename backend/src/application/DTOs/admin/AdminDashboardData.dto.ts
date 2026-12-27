@@ -1,0 +1,9 @@
+export default interface AdminDashboardDataDTO {
+  overview: {
+    totalActiveUsers: number;
+    // userGrowth: number;
+    newJobs: number;
+    // jobGrowth: number;
+    pendingVerification: number;
+  };
+}
