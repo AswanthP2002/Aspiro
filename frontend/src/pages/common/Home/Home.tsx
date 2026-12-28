@@ -20,8 +20,8 @@ import { toast } from 'react-toastify'
 import { HomePageData, HomePageJobSearchData } from '../../../types/entityTypes'
 import { fetchJobsForHomePage } from '../../../services/jobServices'
 import { AxiosError } from 'axios'
-import { loadHomePageData } from '../../../services/userServices'
-
+import { loadHomePageData, subscribeNewsLetter } from '../../../services/userServices'
+import { Button } from '@mui/material'
 
 export default function Home(){
     // const [jobvacancies, setjobvacancies] = useState(jobVacancies)
@@ -29,6 +29,9 @@ export default function Home(){
     const [jobSearchText, setJobSearchText] = useState<string>('')
     const [jobSearchResult, setJobSearchResult] = useState<HomePageJobSearchData[]>([])
     const [homePageData, setHomePageData] = useState<HomePageData | null>(null)
+    const [emailEntered, setEmailEntered] = useState<string>('')
+    const [newsletterError, setNewsletterError] = useState<{error: Boolean, message: string}>({error: false, message: ''})
+    const [loading, setLoading] = useState<boolean>(false)
 
     const searchJob = (e: React.ChangeEvent<HTMLInputElement>) => {
       const ext = e.target.value
@@ -64,6 +67,37 @@ export default function Home(){
         })
       ]
     })
+
+    const userSubscribeNewsLetter = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+      e.preventDefault()
+      if(!emailEntered){
+        setNewsletterError({error: true, message: 'Enter an email to continue'})
+        return
+      }else if(!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailEntered)){
+        setNewsletterError({error: true, message: 'Enter a valid email'})
+        return
+      }else {
+        setNewsletterError({error: false, message: ''})
+      }
+
+      try {
+        setLoading(true)
+        const result = await subscribeNewsLetter(emailEntered)
+        if(result.success){
+          toast.success(result.message)
+          setEmailEntered('')
+          setNewsletterError({error: false, message: ''})
+        }else{
+          toast.warning(result.message)
+          setNewsletterError({error: true, message: result.message})
+        }
+      } catch (error) {
+        console.log(error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
 
     useEffect(() => {
       async function searchJob(){
@@ -143,7 +177,7 @@ export default function Home(){
         }
       }
 
-      fetchHomePageData()
+      // fetchHomePageData()
     }, [])
 
 
@@ -514,20 +548,25 @@ export default function Home(){
   <p className="text-sm mb-4">
     Get the latest job opportunities and career tips delivered to your inbox.
   </p>
-  <form className="flex flex-col gap-2">
+  <form onSubmit={userSubscribeNewsLetter} className="flex flex-col gap-2">
     <div className="relative">
       <input 
+        value={emailEntered}
+        onChange={(e) => setEmailEntered(e.target.value)}
         type="email" 
         placeholder="Enter your email" 
         className="w-full bg-gray-800 border border-gray-700 text-white text-sm rounded-md px-4 py-3 focus:outline-none focus:border-blue-500 transition-all"
       />
+      <label htmlFor="" className='!text-red-500 !text-[.7rem]'>{newsletterError.message}</label>
     </div>
-    <button 
-      type="submit" 
-      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3 rounded-md transition-colors"
+    <Button
+      type="submit"
+      loading={loading}
+      sx={{background:'blue', color:'white', paddingY: '10px'}}
+      // className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3 rounded-md transition-colors"
     >
       Subscribe
-    </button>
+    </Button>
   </form>
 </div>
         </div>

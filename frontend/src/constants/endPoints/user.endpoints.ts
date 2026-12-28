@@ -60,7 +60,7 @@ export const EndPoints = {
     CANCEL_CONNECTION_REQUEST: (receiverId: string) => `/v1/user/connection-request-cancel/${receiverId}`,
     REJECT_CONNECTION_REQUEST: `/v1/user/connection-request-reject`,
     ACCEPT_CONNECTION_REQUEST: `/v1/user/connection-request-accept/`,
-
+    SUBSCRIBENEWSLETTER: '/v1/newsletter/subscribe',
     APPLY_JOB_BY_JOB_ID: (jobId: string) => `/v1/job/${jobId}/apply`,
     GET_MY_INTERVIEWS: '/v1/interviews',
     CHECK_IS_JOB_APPLIED: (jobId: string) => `/v1/job/${jobId}/applied`,
