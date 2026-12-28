@@ -16,7 +16,7 @@ export default class EmailService implements IEmailService {
 
     try {
       const emailInfo = await transport.sendMail({
-        from: process.env.NODEMAILER_EMAIL,
+        from: { name: 'Aspiro', address: process.env.NODEMAILER_EMAIL as string },
         to: to,
         subject: subject,
         html: content,

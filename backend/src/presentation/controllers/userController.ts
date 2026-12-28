@@ -54,6 +54,7 @@ import ResponseHandler from '../../utilities/response.handler';
 import { JsonWebTokenError, TokenExpiredError } from 'jsonwebtoken';
 import ValidateTokenUsecase from '../../application/usecases/user/ValidateToken.usecase';
 import IUserLoadHomePageDatasUsecase from '../../application/interfaces/usecases/user/IUserLoadHomePageData';
+import ICreateNewsletterSubscriptionUsecase from '../../application/interfaces/usecases/user/ICreateNewsletterSubscription.usecase';
 
 const MockData = [
   { name: 'Alex Carter', headline: 'Building meaningful digital experiences' },
@@ -159,7 +160,10 @@ export class UserController {
     private _loadInterviewDashboard: ILoadInterviewDashboardUsecase,
     @inject('IUpdateProfileViewUsecase') private _updateProfileView: IUpdateProfileViewUsecase,
     @inject('IValidateTokenUsecase') private _validateToken: ValidateTokenUsecase,
-    @inject('IUserLoadHomePageDataUsecase') private _UserLoadHomePage: IUserLoadHomePageDatasUsecase
+    @inject('IUserLoadHomePageDataUsecase')
+    private _UserLoadHomePage: IUserLoadHomePageDatasUsecase,
+    @inject('ICreateNewsletterSubscriptionUsecase')
+    private _createNewsletterSubscription: ICreateNewsletterSubscriptionUsecase
   ) {
     this._responseHandler = new ResponseHandler();
   }
@@ -998,6 +1002,20 @@ export class UserController {
       const result = await this._UserLoadHomePage.execute();
       this._responseHandler.success(res, 'Datas fetched', StatusCodes.OK, result);
     } catch (error: unknown) {
+      next(error);
+    }
+  }
+
+  async createNewsletterSubscription(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      const email = req.body.email as string;
+      const result = await this._createNewsletterSubscription.execute(email);
+      this._responseHandler.success(res, 'Subscribed to newsletter', StatusCodes.OK, result);
+    } catch (error) {
       next(error);
     }
   }

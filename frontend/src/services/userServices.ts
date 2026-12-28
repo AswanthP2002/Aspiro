@@ -1028,3 +1028,22 @@ export const loadHomePageData = async () => {
         if(err.response && err.response.status < 500 && err.response.status !== 403) throw err
     }
 }
+
+export const subscribeNewsLetter = async (email: string) => {
+    try {
+        const response = await axiosInstance.post(EndPoints.SUBSCRIBENEWSLETTER,
+            {email},
+            {sendAuthToken: false} as AxiosRequest
+        )
+
+        return response.data
+    } catch (error) {
+        const err = error as AxiosError 
+        if(err.response?.status === 409){
+            return err.response.data
+        }else{
+            throw error
+        }
+    }
+
+}

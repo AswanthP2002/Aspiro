@@ -19,6 +19,10 @@ export const UserApiRoutes = {
     VALIDATE_TOKEN: '/v1/token-verify',
   },
 
+  USER_SUBSCRIBE_NEWSLETTER: {
+    SUBSCRIBE: '/v1/newsletter/subscribe',
+  },
+
   USER_PROFILE_MANAGE: {
     PROFILE_DETAILS: {
       EDIT: '/v1/user/me',

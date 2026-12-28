@@ -22,6 +22,11 @@ function createUserRouter() {
   const subscriptionAccessTrack = container.resolve(SubscriptionAccess);
 
   userRouter.post(
+    UserApiRoutes.USER_SUBSCRIBE_NEWSLETTER.SUBSCRIBE,
+    userController.createNewsletterSubscription.bind(userController)
+  );
+  
+  userRouter.post(
     UserApiRoutes.USERS.REGISTER,
     Validator(CreateUserSchema),
     userController.registerUser.bind(userController)

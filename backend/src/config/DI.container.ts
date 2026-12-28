@@ -521,6 +521,10 @@ import IAdminLoadDashboardDataUsecase from '../application/interfaces/usecases/a
 import AdminLoadDashboardDataUsecase from '../application/usecases/admin/AdminLoadDashboardData.usecase';
 import IAdminLoadDashboardChartData from '../application/interfaces/usecases/admin/IAdminLoadDashboardChart.usecase';
 import AdminLoadDashboardChartData from '../application/usecases/admin/AdminLoadDashboardChartData.usecae';
+import INewsletterRepository from '../domain/interfaces/user/INewsletterRepo';
+import NewsletterRepository from '../infrastructure/repositories/user/newsletterRepository';
+import ICreateNewsletterSubscriptionUsecase from '../application/interfaces/usecases/user/ICreateNewsletterSubscription.usecase';
+import CreateNewsletterSubscriptionUsecase from '../application/usecases/user/CreateNewsletterSubscription.usecase';
 
 //register repo
 container.registerSingleton<IUserRepository>('IUserRepository', UserRepository);
@@ -565,6 +569,10 @@ container.registerSingleton<IJobLevelRepository>('IJobLevelRepository', JobLevel
 container.registerSingleton<IJobTypeRepository>('IJobTypeRepository', JobTypeRepository);
 container.registerSingleton<IPlanRepository>('IPlanRepository', PlanRepository);
 container.registerSingleton<ISubscriptionRepo>('ISubscriptionRepository', SubscriptionRepository);
+container.registerSingleton<INewsletterRepository>(
+  'INewsletterSubscriptionRepository',
+  NewsletterRepository
+);
 
 container.registerSingleton<IGetchatsUsecase>('IGetChatsUsecase', GetChatsUsecase);
 //register usecase
@@ -576,6 +584,10 @@ container.registerSingleton<ILoadUsersAdminUseCase>(
 container.registerSingleton<ILoadMySubscriptionDetailsUsecase>(
   'ILoadMySubscriptionDetails',
   LoadMySubscriptionDetailsUsecase
+);
+container.registerSingleton<ICreateNewsletterSubscriptionUsecase>(
+  'ICreateNewsletterSubscriptionUsecase',
+  CreateNewsletterSubscriptionUsecase
 );
 container.registerSingleton<IGetUserInvoicesUsecase>(
   'IGetUserInvoicesUsecase',
