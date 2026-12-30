@@ -101,13 +101,14 @@ export default function UserRegister(): React.ReactNode {
 
   return (
     <>
-      <div className="w-full min-h-screen lg:h-screen bg-white grid grid-cols-1 lg:grid-cols-2 p-6">
+      <div className="animate-page overflow-x-hidden w-full min-h-screen lg:h-screen bg-white grid grid-cols-1 lg:grid-cols-2 p-6">
         {/* Simple Branding Header */}
         <div className="w-full hidden lg:flex text-center flex flex-col items-center justify-center">
           {/* <p className="text-3xl font-black tracking-tighter text-slate-900">
             Aspiro<span className="text-blue-600">.</span>
           </p> */}
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <div className='flex justify-start flex-col items-start'>
+            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
             Aspiro<span className="text-[#1877F2]">.</span>
           </h1>
           {/* <p className="text-slate-700 text-lg my-3">Where connections becomes opportunities</p> */}
@@ -118,10 +119,11 @@ export default function UserRegister(): React.ReactNode {
             Connect with people, discover opportunities, and take the next step in your professional
             journey.
           </p> */}
-          <p className="mt-2 max-w-md text-sm font-normal leading-relaxed text-slate-500">
+          <p className="mt-2 max-w-md text-sm font-normal leading-relaxed text-justify text-slate-500">
             Connect with people, discover opportunities, and take the next step in your professional
             journey.
           </p>
+          </div>
           <img src={aspiroRegisterBg} className="" alt="" />
         </div>
 
