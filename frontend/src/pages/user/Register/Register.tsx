@@ -15,6 +15,7 @@ import {
 import { BsEye } from 'react-icons/bs';
 import { FiEyeOff } from 'react-icons/fi';
 import Swal from 'sweetalert2';
+import aspiroRegisterBg from '/Aspiro-login-network-img.png'
 
 type registerResultPayload = {
   success: boolean;
@@ -100,16 +101,32 @@ export default function UserRegister(): React.ReactNode {
 
   return (
     <>
-      <div className="w-full min-h-screen bg-[#F8FAFC] flex flex-col items-center p-6">
+      <div className="w-full min-h-screen lg:h-screen bg-white grid grid-cols-1 lg:grid-cols-2 p-6">
         {/* Simple Branding Header */}
-        <div className="w-full max-w-md my-10 text-center">
-          <p className="text-3xl font-black tracking-tighter text-slate-900">
+        <div className="w-full hidden lg:flex text-center flex flex-col items-center justify-center">
+          {/* <p className="text-3xl font-black tracking-tighter text-slate-900">
             Aspiro<span className="text-blue-600">.</span>
+          </p> */}
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            Aspiro<span className="text-[#1877F2]">.</span>
+          </h1>
+          {/* <p className="text-slate-700 text-lg my-3">Where connections becomes opportunities</p> */}
+          <p className="mt-3 max-w-md text-lg font-medium leading-snug text-slate-700">
+            Where connections become opportunities
           </p>
+          {/* <p className="text-slate-500 text-xs font-medium">
+            Connect with people, discover opportunities, and take the next step in your professional
+            journey.
+          </p> */}
+          <p className="mt-2 max-w-md text-sm font-normal leading-relaxed text-slate-500">
+            Connect with people, discover opportunities, and take the next step in your professional
+            journey.
+          </p>
+          <img src={aspiroRegisterBg} className="" alt="" />
         </div>
 
         {/* The Main Card */}
-        <div className="w-full max-w-md bg-white shadow-xl shadow-blue-900/5 rounded-2xl border border-slate-100 p-8 md:p-10 mb-10 transition-all">
+        <div className="w-full overflow-y-auto shadow-xl shadow-blue-900/5 lg:shadow-none rounded-2xl border border-slate-100 p-8 md:p-10 lg:px-25 mb-10 transition-all">
           {/* Back Navigation */}
           <div className="w-full mb-6">
             <button
