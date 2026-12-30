@@ -16,6 +16,8 @@ import { BsEye } from 'react-icons/bs';
 import whiteAspiro from '/white-icon-aspiro.png';
 import { BiPointer } from 'react-icons/bi';
 import { LuUsers } from 'react-icons/lu';
+import peopleConnectimg from '/people-connect.png'
+import neurolink from '/neurolink.png'
 
 interface UserSuccessfullLoginResult {
   user: { 
@@ -90,14 +92,23 @@ export default function UserLogin(): React.ReactNode {
 
   return (
     <>
-      <div className="w-full min-h-screen bg-white">
+      <div className="animate-page w-full min-h-screen bg-white">
         <div className="grid grid-cols-12 min-h-screen">
           {/* Left Side: Brand Experience */}
-          <div className="hidden col-span-12 md:col-span-7 md:flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 p-12 relative overflow-hidden">
+          <div className="hidden col-span-12 md:col-span-6 md:flex flex-col items-center justify-center bg-white p-12 relative overflow-hidden">
+            <div className="w-full h-full">
+              <h1 className="text-4xl font-bold tracking-tight text-slate-900 lg:text-5xl">
+                Aspiro<span className="text-[#1877F2]">.</span>
+              </h1>
+              <p className="mt-3 max-w-sm text-base font-medium leading-relaxed text-slate-500">
+                Where connections become opportunities.
+              </p>
+            </div>
+            <img className="absolute" src={neurolink} alt="" />
             {/* Subtle background decorative element */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+            {/* <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div> */}
 
-            <div className="relative z-10 max-w-lg">
+            {/* <div className="relative z-10 max-w-lg">
               <img className="w-32 drop-shadow-lg" src={whiteAspiro} alt="Aspiro Logo" />
               <h1 className="text-white font-black text-6xl tracking-tighter mt-6">
                 Hello Aspiro! 👋🏻
@@ -107,7 +118,6 @@ export default function UserLogin(): React.ReactNode {
                 world.
               </p>
 
-              {/* Feature Cards */}
               <div className="space-y-4 mt-12">
                 {[
                   {
@@ -145,11 +155,11 @@ export default function UserLogin(): React.ReactNode {
                   </div>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Right Side: Authentication */}
-          <div className="col-span-12 md:col-span-5 flex flex-col items-center justify-center p-8 md:p-16 bg-slate-50/30">
+          <div className="col-span-12 md:col-span-6 flex flex-col items-center justify-center p-8 md:p-16">
             <div className="w-full max-w-md">
               {/* Mobile/Small Screen Logo */}
               <p className="font-black text-2xl tracking-tighter text-slate-900 md:hidden mb-8">
